@@ -3,17 +3,25 @@ package main
 import "fmt"
 
 func main() {
-	var pemain, status, lanjut string
-	var n, i, skorMatch, total, totalSemua3Poin, p int
+	var pemain, status string
+	var n, i, skorMatch, total, totalSemua3Poin, jumlahPemain, p int
 	var rataRata, rataRataPerPemain float64
 	var minimalDuaTiapMatch bool
 
 	n = 5
-	p = 0
 	totalSemua3Poin = 0
-	lanjut = "L"
 
-	for lanjut == "L"  {
+	fmt.Print("Jumlah pemain : ")
+	fmt.Scan(&jumlahPemain)
+
+	for jumlahPemain <= 0 {
+		fmt.Println("Input > 0, ulangi jumlah pemain.")
+		fmt.Print("Jumlah pemain : ")
+		fmt.Scan(&jumlahPemain)
+	}
+
+	p = 0
+	for p < jumlahPemain {
 		p++
 		total = 0
 		minimalDuaTiapMatch = true
@@ -57,9 +65,6 @@ func main() {
 		fmt.Printf("Status        : %s\n", status)
 		fmt.Printf("Min >=2       : %t\n", minimalDuaTiapMatch)
 		fmt.Println("==============================")
-
-		fmt.Print("Lanjut (L)    : ")
-		fmt.Scan(&lanjut)
 	}
 
 	if p > 0 {
@@ -70,6 +75,5 @@ func main() {
 	fmt.Printf("Total pemain  : %d\n", p)
 	fmt.Printf("Total semua 3P: %d\n", totalSemua3Poin)
 	fmt.Printf("Rata2/pemain  : %.1f\n", rataRataPerPemain)
-	fmt.Printf("Input stop    : %s\n", lanjut)
 	fmt.Println("==============================")
 }

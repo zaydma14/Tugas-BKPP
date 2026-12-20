@@ -13,7 +13,7 @@ func main() {
 	totalSemua3Poin = 0
 	lanjut = "L"
 
-	for lanjut == "L" || lanjut == "l" {
+	for lanjut == "L"  {
 		p++
 		total = 0
 		minimalDuaTiapMatch = true
